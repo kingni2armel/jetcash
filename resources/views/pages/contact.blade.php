@@ -1,139 +1,57 @@
-@include('layout.header');
-
-{{-- premiere section --}}
-
-<div id="banner-area" class="banner-area" style="background-image:url('{{url('assets/images/banner/banner1.jpg')}}')">
-    <div class="banner-text">
-      <div class="container">
-          <div class="row">
-            <div class="col-lg-12">
-                <div class="banner-heading">
-                
-                </div>
-            </div><!-- Col end -->
-          </div><!-- Row end -->
-      </div><!-- Container end -->
-    </div><!-- Banner text end -->
-  </div><!-- Banner area end --> 
-
-  {{-- deuxieme section --}}
-
-
-  <section id="main-container" class="main-container">
-    <div class="container">
-  
-      <div class="row text-center">
-        <div class="col-12">
-          <h2 class="section-title">ATTEINDRE NOTRE BUREAU</h2>
-          <h3 class="section-sub-title">TROUVER NOTRE EMPLACEMENT</h3>
+@php
+    $l = app()->getLocale();
+    $fields = ['name' => ['text', 'name', 120, ''], 'email' => ['email', 'email', 180, ''], 'phone' => ['tel', 'tel', 30, ''], 'subject' => ['text', 'off', 150, $subject]];
+@endphp
+<x-layout page="contact">
+    <x-head :title="__('site.contact.title')" :lead="__('site.contact.lead')" :notes="['GBP', 'XOF', 'JPY']">
+        <div class="actions">
+            <a class="link" href="tel:{{ str_replace(' ', '', config('jetcash.phone')) }}">{{ config('jetcash.phone') }}</a>
+            @if ($whatsapp = config('jetcash.whatsapp'))<a class="link" href="https://wa.me/{{ $whatsapp }}">WhatsApp</a>@endif
+            <a class="link" href="mailto:{{ config('jetcash.email') }}">{{ config('jetcash.email') }}</a>
         </div>
-      </div>
-      <!--/ Title row end -->
-  
-      <div class="row">
-        <div class="col-md-4">
-          <div class="ts-service-box-bg text-center h-100">
-            <span class="ts-service-icon icon-round">
-              <i class="fas fa-map-marker-alt mr-0"></i>
-            </span>
-            <div class="ts-service-box-content">
-              <h4>Visitez notre bureau</h4>
-              <p>douala akwa bali</p>
+    </x-head>
+    <section id="bureaux" class="wrap section visit-row">
+        <div>
+            <h2>{{ __('site.home.offices_title') }}</h2>
+            <x-offices/>
+        </div>
+        <div class="panel">
+            <h3>{{ __('site.hours.title') }}</h3>
+            <x-hours/>
+        </div>
+    </section>
+    <section id="formulaire" class="services" aria-labelledby="form-title">
+        <div class="wrap section write">
+            <div>
+                <h2 id="form-title">{{ __('site.form.title') }}</h2>
+                <p class="lead">{{ __('site.form.lead') }}</p>
             </div>
-          </div>
-        </div><!-- Col 1 end -->
-  
-        <div class="col-md-4">
-          <div class="ts-service-box-bg text-center h-100">
-            <span class="ts-service-icon icon-round">
-              <i class="fa fa-envelope mr-0"></i>
-            </span>
-            <div class="ts-service-box-content">
-              <h4>envoyez-nous un email</h4>
-              <p>jetcash@gmail.com</p>
-            </div>
-          </div>
-        </div><!-- Col 2 end -->
-  
-        <div class="col-md-4">
-          <div class="ts-service-box-bg text-center h-100">
-            <span class="ts-service-icon icon-round">
-              <i class="fa fa-phone-square mr-0"></i>
-            </span>
-            <div class="ts-service-box-content">
-              <h4>Nous contacter</h4>
-              <p>(+237) 693-387-644</p>
-            </div>
-          </div>
-        </div><!-- Col 3 end -->
-  
-      </div><!-- 1st row end -->
-  
-      <div class="gap-60"></div>
-  
-      <div class="google-map">
-        <div id="map" class="map" data-latitude="40.712776" data-longitude="-74.005974" data-marker="images/marker.png" data-marker-name="Constra"></div>
-      </div>
-  
-      <div class="gap-40"></div>
-  
-      <div class="row" style="margin-top:-500px">
-        <div class="col-md-12">
-          <h3 class="column-title">remplir le formulaire</h3>
-          <!-- contact form works with formspree.io  -->
-          <!-- contact form activation doc: https://docs.themefisher.com/constra/contact-form/ -->
-
-
-              @if($errors->any())
-      
-                        @foreach($errors->all() as $error)
-                            <div class="text-red-500">
-                                        <p> {{$error}}</p>
+            <div class="panel">
+                @if (session('sent'))
+                    <p class="notice notice-ok" role="status">{{ __('site.form.sent') }}</p>
+                @else
+                    @if (session('failed') || $errors->any())
+                        <p class="notice" role="alert">{{ session('failed') ?? __('site.form.invalid') }}</p>
+                    @endif
+                    <form method="post" action="{{ route("$l.contact.send") }}">
+                        @csrf
+                        <div class="trap" aria-hidden="true"><label for="site-url-check">{{ __('site.form.trap') }}</label><input id="site-url-check" type="text" name="site_url_check" tabindex="-1" autocomplete="off"></div>
+                        @foreach ($fields as $name => [$type, $autocomplete, $max, $value])
+                            <div class="field">
+                                <label for="{{ $name }}">{{ __("site.form.$name") }}</label>
+                                <input id="{{ $name }}" name="{{ $name }}" type="{{ $type }}" autocomplete="{{ $autocomplete }}" maxlength="{{ $max }}" @required($name !== 'phone') value="{{ old($name, $value) }}" @error($name) aria-invalid="true" aria-describedby="{{ $name }}-error" @enderror>
+                                @error($name)<p class="error" id="{{ $name }}-error">{{ $message }}</p>@enderror
                             </div>
                         @endforeach
-            @endif
-       
-          <form id="contact-form" action="{{route('CREATECONTACT')}}" method="post" >
-
-            @csrf
-            <div class="error-container"></div>
-            <div class="row">
-              <div class="col-md-4">
-                <div class="form-group">
-                  <label>Nom</label>
-                  <input class="form-control form-control-name" name="nom" id="name" placeholder="" type="text" required>
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="form-group">
-                  <label>Email</label>
-                  <input class="form-control form-control-email" name="email" id="email" placeholder="" type="email"
-                    required>
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="form-group">
-                  <label>Objet</label>
-                  <input class="form-control form-control-subject" name="sujet" id="subject" placeholder="" required>
-                </div>
-              </div>
+                        <div class="field field-wide">
+                            <label for="message">{{ __('site.form.message') }}</label>
+                            <textarea id="message" name="message" rows="5" minlength="10" maxlength="5000" required @error('message') aria-invalid="true" aria-describedby="message-error" @enderror>{{ old('message', $prefill) }}</textarea>
+                            @error('message')<p class="error" id="message-error">{{ $message }}</p>@enderror
+                        </div>
+                        <button class="button" type="submit" data-sending="{{ __('site.form.sending') }}">{{ __('site.form.submit') }}</button>
+                    </form>
+                @endif
             </div>
-            <div class="form-group">
-              <label>Message</label>
-              <textarea class="form-control form-control-message" name="message" id="message" placeholder="" rows="10"
-                required></textarea>
-            </div>
-            <div class="text-right"><br>
-              <button class="btn btn-primary solid blank" type="submit">Envoyer le message</button>
-            </div>
-          </form>
         </div>
-  
-      </div><!-- Content row -->
-    </div><!-- Conatiner end -->
-  </section><!-- Main container end -->
-
-
-  {{-- footer--}}
-
-  @include('layout.footer');
+    </section>
+</x-layout>

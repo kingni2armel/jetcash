@@ -1,2 +1,5 @@
 User-agent: *
-Disallow:
+Disallow: /taux-du-jour
+Disallow: /en/rate
+
+Sitemap: https://jetcash.cm/sitemap.xml

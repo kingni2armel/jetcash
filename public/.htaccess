@@ -5,6 +5,10 @@
 
     RewriteEngine On
 
+    # Une seule adresse pour les moteurs de recherche : sans www
+    RewriteCond %{HTTP_HOST} ^www\.jetcash\.cm$ [NC]
+    RewriteRule ^ https://jetcash.cm%{REQUEST_URI} [L,R=301]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://jetcash.cm/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jetcash.cm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jetcash.cm/en"/>
+  </url>
+  <url>
+    <loc>https://jetcash.cm/en</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jetcash.cm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jetcash.cm/en"/>
+  </url>
+  <url>
+    <loc>https://jetcash.cm/devises</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jetcash.cm/devises"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jetcash.cm/en/currencies"/>
+  </url>
+  <url>
+    <loc>https://jetcash.cm/en/currencies</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jetcash.cm/devises"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jetcash.cm/en/currencies"/>
+  </url>
+  <url>
+    <loc>https://jetcash.cm/transfert-argent</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jetcash.cm/transfert-argent"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jetcash.cm/en/money-transfer"/>
+  </url>
+  <url>
+    <loc>https://jetcash.cm/en/money-transfer</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jetcash.cm/transfert-argent"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jetcash.cm/en/money-transfer"/>
+  </url>
+  <url>
+    <loc>https://jetcash.cm/contact</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jetcash.cm/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jetcash.cm/en/contact"/>
+  </url>
+  <url>
+    <loc>https://jetcash.cm/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jetcash.cm/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jetcash.cm/en/contact"/>
+  </url>
+  <url>
+    <loc>https://jetcash.cm/informations-legales</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jetcash.cm/informations-legales"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jetcash.cm/en/legal"/>
+  </url>
+  <url>
+    <loc>https://jetcash.cm/en/legal</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jetcash.cm/informations-legales"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jetcash.cm/en/legal"/>
+  </url>
+</urlset>
